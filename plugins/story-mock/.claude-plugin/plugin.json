@@ -1,6 +1,6 @@
 {
   "name": "story-mock",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ユーザーストーリーを押して進められる 1 枚の HTML モックにする。プロダクトごとの初期設定で画面の見た目をラフ・標準・精密の 3 段階で持つ",
   "author": { "name": "miura-188cm", "url": "https://github.com/miura-188cm" },
   "keywords": ["mock", "prototype", "user-story", "html"]
