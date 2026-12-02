@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "miura-skills",
+  "description": "1 スキル 1 プラグインで並べた Claude Code のスキル集",
+  "owner": { "name": "miura-188cm", "url": "https://github.com/miura-188cm" },
+  "plugins": [
+    {
+      "name": "story-mock",
+      "description": "ユーザーストーリーを押して進められる 1 枚の HTML モックにする。プロダクトごとの初期設定で画面の見た目をラフ・標準・精密の 3 段階で持つ",
+      "source": "./plugins/story-mock",
+      "category": "productivity"
+    }
+  ]
+}

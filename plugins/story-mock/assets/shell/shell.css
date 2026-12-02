@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #e9ecef; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Arial, Meiryo, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* ===== モックの外枠 (ケースのタブとステップ) ===== */
+#cases { position: fixed; left: 0; top: 0; bottom: 0; width: 196px; background: #fff; border-right: 1px solid #d7dce1; padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; z-index: 20; font-size: 13px; color: #1f2933; }
+#cases .ttl { font-size: 11px; font-weight: 700; color: #7b8794; padding: 2px 8px 10px; letter-spacing: .04em; }
+#cases .case { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; text-align: left; padding: 9px 10px; border-radius: 8px; line-height: 1.35; }
+#cases .case .n { width: 20px; height: 20px; border-radius: 6px; background: #e4e7eb; color: #52606d; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+#cases .case.on { background: #1f2933; color: #fff; font-weight: 700; }
+#cases .case.on .n { background: #fff; color: #1f2933; }
+#cases .case[disabled] { opacity: .38; cursor: default; }
+#steps { position: fixed; left: 196px; right: 0; top: 0; height: 56px; background: #fff; border-bottom: 1px solid #d7dce1; display: flex; align-items: center; padding: 0 16px; gap: 12px; z-index: 20; font-size: 13px; color: #1f2933; }
+#steps ol { list-style: none; margin: 0; padding: 0 4px; display: flex; align-items: center; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+#steps ol::-webkit-scrollbar { display: none; }
+#steps li { flex: none; }
+#steps li { display: flex; align-items: center; min-width: 0; }
+#steps li + li::before { content: ""; width: 10px; height: 2px; background: #d7dce1; margin: 0 3px; flex: none; transition: background .25s; }
+#steps li.done + li::before, #steps li.done + li.on::before { background: #1f2933; }
+#steps .st { display: flex; align-items: center; gap: 7px; border: 1px solid transparent; background: transparent; border-radius: 999px; padding: 5px 9px 5px 5px; white-space: nowrap; color: #7b8794; font-size: 12.5px; transition: background .2s, color .2s; }
+#steps .st .n { width: 22px; height: 22px; border-radius: 50%; background: #e4e7eb; color: #52606d; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none; transition: background .2s, color .2s; }
+#steps .st:hover { background: #f1f3f5; }
+#steps li.done .st { color: #1f2933; }
+#steps li.done .st .n { background: #1f2933; color: #fff; }
+#steps li.on .st { background: #1f2933; color: #fff; font-weight: 700; }
+#steps li.on .st .n { background: #fff; color: #1f2933; }
+#steps .nav { display: flex; gap: 4px; }
+#steps .nav button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #d7dce1; background: #fff; font-size: 13px; }
+#steps .nav button:hover { background: #f1f3f5; }
+#steps .nav button[disabled] { opacity: .35; cursor: default; }
+#stage { position: fixed; left: 436px; top: 56px; right: 0; bottom: 0; overflow: hidden; }
+#who { position: fixed; left: 196px; top: 56px; bottom: 0; width: 240px; padding: 20px 8px 20px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #1f2933; }
+#who .bubble { position: relative; width: 100%; background: #fff; border: 1px solid #d7dce1; border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.75; box-shadow: 0 6px 20px rgba(31,36,41,.10); }
+#who .bubble::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 14px; height: 14px; margin-left: -7px; background: #fff; border-right: 1px solid #d7dce1; border-bottom: 1px solid #d7dce1; transform: rotate(45deg); }
+#who .bubble .neg { display: block; margin-top: 6px; color: #d73a49; font-weight: 700; }
+#who .bubble.pop { animation: pop .38s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+#who .fig { width: 112px; height: 112px; border-radius: 50%; background: #d9f1ee; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; transition: background .3s; }
+#who .fig svg { width: 84%; height: 84%; fill: #04A69B; transition: fill .3s; }
+#who.dev .fig { background: #e6dcf7; } #who.dev .fig svg { fill: #6f42c1; }
+#who .pn { text-align: center; line-height: 1.5; }
+#who .pn b { display: block; font-size: 15px; }
+#who .pn span { font-size: 12px; color: #7b8794; }
+#wrap { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; box-shadow: 0 8px 40px rgba(31,36,41,.18); transition: opacity .28s; }
+#wrap.swap { opacity: 0; }
+#who.out .fig { background: #e4e7eb; } #who.out .fig svg { fill: #7b8794; }
+
+/* ===== 次に押す場所 ===== */
+.hint { animation: hint 1.5s ease-out infinite; }
+@keyframes hint { 0% { box-shadow: 0 0 0 0 rgba(4,166,155,.55); } 70% { box-shadow: 0 0 0 10px rgba(4,166,155,0); } 100% { box-shadow: 0 0 0 0 rgba(4,166,155,0); } }
+#tip { position: fixed; z-index: 100; pointer-events: none; background: #F97316; color: #fff; font-size: 13px; font-weight: 700; line-height: 1; letter-spacing: .5px; padding: 9px 12px; border-radius: 8px; white-space: nowrap; box-shadow: 0 4px 12px rgba(124,45,18,.35); animation: tipbob 1s ease-in-out infinite; }
+#tip::after { content: ''; position: absolute; left: var(--ax, 50%); margin-left: -6px; border: 6px solid transparent; }
+#tip.up::after { top: 100%; border-top-color: #F97316; }
+#tip.down::after { bottom: 100%; border-bottom-color: #F97316; }
+@keyframes tipbob { 50% { transform: translateY(-4px); } }
+
+/* ===== 動きの共通クラス ===== */
+.enter { animation: enter .35s ease-out both; }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+.caret::after { content: ''; display: inline-block; width: 1.5px; height: 1.1em; background: currentColor; vertical-align: text-bottom; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0% { box-shadow: 0 0 0 4px rgba(4,166,155,.5); } 100% { box-shadow: 0 0 0 4px rgba(4,166,155,0); } }

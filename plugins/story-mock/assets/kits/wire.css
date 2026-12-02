@@ -1,0 +1,40 @@
+/* ===== ラフ用: 灰色の枠とラベルだけで画面を組む ===== */
+.w { width: 1440px; height: 900px; display: grid; grid-template-columns: 240px 1fr; background: #f4f5f7; color: #1f2933; font-size: 14px; position: relative; overflow: hidden; }
+.w.noside { grid-template-columns: 1fr; }
+.w p, .w h1, .w h2, .w h3 { margin: 0; }
+.w-side { background: #2f3742; color: #cbd2d9; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; }
+.w-side .org { font-weight: 700; color: #fff; padding: 4px 8px 16px; }
+.w-nav { padding: 8px 10px; border-radius: 6px; }
+.w-nav.on { background: #4b5563; color: #fff; font-weight: 700; }
+.w-main { position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.w-top { flex: none; height: 56px; padding: 0 24px; display: flex; align-items: center; gap: 12px; background: #fff; border-bottom: 1px solid #d7dce1; }
+.w-top h1 { font-size: 18px; flex: 1; }
+.w-body { flex: 1; min-height: 0; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.w-cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.w-card { background: #fff; border: 1px solid #d7dce1; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.w-card > h2 { font-size: 15px; }
+.w-box { border: 2px dashed #9aa5b1; border-radius: 8px; background: #eef0f3; color: #52606d; display: flex; align-items: center; justify-content: center; min-height: 80px; font-weight: 700; text-align: center; padding: 12px; }
+.w-line { height: 10px; border-radius: 5px; background: #d7dce1; }
+.w-line.s { width: 40%; } .w-line.m { width: 70%; }
+.w-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-bottom: 1px solid #e4e7eb; cursor: pointer; }
+.w-row:hover { background: #f4f5f7; }
+.w-row .sp, .w-top .sp { flex: 1; }
+.w-row.sel { background: #e6f6f4; }
+.w-btn { border: 1px solid #9aa5b1; background: #fff; border-radius: 6px; padding: 7px 14px; font-weight: 700; white-space: nowrap; }
+.w-btn.primary { background: #1f2933; border-color: #1f2933; color: #fff; }
+.w-btn.sm { padding: 4px 10px; font-size: 12px; }
+.w-input { border: 1px solid #9aa5b1; border-radius: 6px; background: #fff; padding: 10px 12px; min-height: 44px; line-height: 1.6; }
+.w-input.ph { color: #9aa5b1; }
+.w-tag { display: inline-flex; align-items: center; border-radius: 999px; background: #e4e7eb; color: #3e4c59; font-size: 12px; font-weight: 700; padding: 2px 10px; }
+.w-tag.ok { background: #d9f1ee; color: #027a72; } .w-tag.warn { background: #fdecc8; color: #92600a; }
+.w-msg { max-width: 78%; background: #fff; border: 1px solid #d7dce1; border-radius: 12px; padding: 10px 14px; line-height: 1.7; align-self: flex-start; }
+.w-msg.me { align-self: flex-end; background: #1f2933; border-color: #1f2933; color: #fff; }
+.w-msg p + p { margin-top: 6px; }
+.w-win { position: absolute; right: 24px; bottom: 0; width: 400px; height: 560px; background: #fff; border: 1px solid #9aa5b1; border-bottom: 0; border-radius: 10px 10px 0 0; box-shadow: 0 8px 24px rgba(31,36,41,.18); display: flex; flex-direction: column; overflow: hidden; z-index: 5; }
+.w-win > .h { flex: none; padding: 10px 14px; background: #e4e7eb; font-weight: 700; }
+.w-win > .b { flex: 1; min-height: 0; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.w-win > .f { flex: none; padding: 12px 14px; border-top: 1px solid #d7dce1; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.w-win > .f .w-input { align-self: stretch; }
+.w-frame { border: 1px solid #9aa5b1; border-radius: 8px; overflow: hidden; background: #fff; }
+.w-frame iframe { display: block; width: 100%; height: 420px; border: 0; }
+.w-note { position: absolute; background: #fff7d6; border: 1px solid #e6c84f; border-radius: 6px; padding: 6px 10px; font-size: 12px; color: #6b5300; z-index: 6; }

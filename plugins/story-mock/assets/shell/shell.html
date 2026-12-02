@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+
+<nav id="cases"><div class="ttl">{{LABEL}}</div></nav>
+
+<header id="steps">
+  <ol id="stepList"></ol>
+  <span class="nav"><button id="prev" aria-label="前のステップ">◀</button><button id="next" aria-label="次のステップ">▶</button></span>
+</header>
+
+<aside id="who">
+  <div class="bubble" id="think"></div>
+  <div class="fig"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M2 26c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div>
+  <div class="pn"><b id="pName"></b><span id="pRole"></span></div>
+</aside>
+
+<div id="stage"><div id="wrap"></div></div>
+
+{{TEMPLATES}}
+{{SCRIPTS}}
+</body>
+</html>
